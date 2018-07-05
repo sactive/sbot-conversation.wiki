@@ -10,8 +10,8 @@ A conversation implement for [hubot](https://github.com/hubotio/hubot).
 
 ## Features
 
-- conversation
-- conversation manager
+- Conversation for hubot
+- Conversation manager
 
 ## Installation
 ```bash
