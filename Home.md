@@ -334,8 +334,8 @@ initSchema(schemaName , schema)
 ```
 Returns a new conversation schema object.
 
-- schemaName: instance of hubot's Robot.
-- schema: json schema or dynamic message model.
+- **schemaName:** instance of hubot's Robot.
+- **schema:** json schema or dynamic message model.
 
 **`initSchema` used for `json schema pattern` or `dynamic message model pattern` only.**
 
@@ -343,18 +343,18 @@ Returns a new conversation schema object.
 ```javascript
  start(msg, conversationName, schema, expireTime)
 ```
- Returns a new conversation object, with a default expire time 1m.
+Returns a new conversation object, with a default expire time 1m.
 
-- msg: An incoming message heard / responded to by the robot. eg:
+- **msg:** An incoming message heard / responded to by the robot. eg:
 ```javascript
 robot.respond(/foo/, function(msg){
     let schema = switchBoard.initSchema('User', DYNAMIC_SCHEMA_MOCK);
     switchBoard.start(msg, 'dynamic create user', schema);
 })
 ```
-- conversationName: conversation name.
-- schema: schema object (optional), used for `json schema pattern` or `dynamic message model pattern` only.
-- expireTime: expire time (ms).
+- **conversationName:** conversation name.
+- **schema:** schema object (optional), used for `json schema pattern` or `dynamic message model pattern` only.
+- **expireTime:** expire time (ms).
 ```javascript
 robot.respond(/foo/, function(msg){
     switchBoard.start(msg, 'dynamic create user', null, 120 * 1000);
@@ -368,8 +368,8 @@ addChoice(regex, handler)
 Adds a listener choice to this Dialog. If a message is received that matches the choice regex, the handler will be executed.
 **only for custom pattern.**
 
-- regex: a regular expresion that will be aplied to the incoming message from the receive function
-- handler: function(message), A function that is executed against a successfully matched message. The match property of the original
+- **regex:** a regular expresion that will be aplied to the incoming message from the receive function
+- **handler:** function(message), A function that is executed against a successfully matched message. The match property of the original
 
 
 ### updateQuestion()
@@ -379,7 +379,7 @@ updateQuestion(value)
 Update last question.
 **only for custom pattern.**
 
-- value: String - question
+- **value:** `String` - question
 
 ### updateAnswers()
 ```javascript
@@ -388,7 +388,7 @@ updateAnswers(value)
 Update all answers.
 **only for custom pattern.**
 
-- value: String - answer
+- **value:** `String` - answer
 
 [npm-image]: https://img.shields.io/npm/v/sbot-conversation.svg
 [npm-url]: https://www.npmjs.com/package/sbot-conversation
