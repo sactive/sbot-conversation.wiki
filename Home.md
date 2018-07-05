@@ -112,7 +112,7 @@ If the message comes from a user (or a room) that we're having a conversation wi
 - callback: The callback should be return a `Boolean`, when the return value is `true` and there is a active conversation of the user (or the room),
 it will be processed as the next step in an ongoing Dialog.
 
-#### example
+**Example**
 ```javascript
   let switchBoard = initManager(robot, 'room', function(msg) {
     let reg = new RegExp(`^@hubot (show conversation|cancel conversation|resume conversation)(.*)`, 'i');
@@ -182,6 +182,7 @@ How to define a json schema, please refer[JSON Schema](http://json-schema.org/)
 
 #### Second pattern: Init a dynamic message model
 
+**Example**
 ```javascript
 const DYNAMIC_SCHEMA_MOCK = {
   onCompleteMessage: 'Create user successfully!! Thanks for reporting this.',
@@ -279,9 +280,9 @@ steps: [
 ```
 
 #### Third pattern: custom
-```javascript
-//example
 
+**Example**
+```javascript
 let conversation = switchBoard.start(msg, 'create user(custom)')
 
 const function1 = (message) => {
@@ -397,5 +398,4 @@ Update all answers.
 [cov-url]: https://codecov.io/gh/sactive/sbot-conversation
 [license-image]: http://img.shields.io/npm/l/sbot-conversation.svg
 [license-url]: ./LICENSE
-
 
