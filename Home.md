@@ -106,21 +106,21 @@ module.exports = function(robot) {
 initManager(robot, type, callback)
 ```
 
-- robot: Hubot.Robot
-- type: 'user' or 'room', default 'user'.It defines if this conversation is with the whole room or with a particular user only.
+- **robot:** `Hubot.Robot`
+- **type:** 'user' or 'room', default 'user'.It defines if this conversation is with the whole room or with a particular user only.
 If the message comes from a user (or a room) that we're having a conversation with, it will be processed as the next step in an ongoing Dialog.
-- callback: The callback should be return a `Boolean`, when the return value is `true` and there is a active conversation of the user (or the room),
+- **callback:** The callback should be return a `Boolean`, when the return value is `true` and there is a active conversation of the user (or the room),
 it will be processed as the next step in an ongoing Dialog.
 
 **Example**
 ```javascript
-  let switchBoard = initManager(robot, 'room', function(msg) {
-    let reg = new RegExp(`^@hubot (show conversation|cancel conversation|resume conversation)(.*)`, 'i');
-    if (reg.test(msg.text)) {
-      return false;
-    }
-    return true;
-  });
+let switchBoard = initManager(robot, 'room', function(msg) {
+  let reg = new RegExp(`^@hubot (show conversation|cancel conversation|resume conversation)(.*)`, 'i');
+  if (reg.test(msg.text)) {
+    return false;
+  }
+  return true;
+});
 ```
 
 ### Create a conversation
@@ -256,11 +256,11 @@ module.exports = function(robot) {
 };
 ```
 How to define a dynamic message model:
-- onCompleteMessage: String // reply sent to the user when the conversation is done (optional)
-- skipKeyword: String // default 'skip', a keyword that can be used to skip non-required questions (optional)
-- skipMessage: String // a message that can be appended to any non-required questions (optional)
-- type: "dynamic" // conversation schema type must be 'dynamic' (required)
-- steps: Array, define properties.
+- **onCompleteMessage:** `String` // reply sent to the user when the conversation is done (optional)
+- **skipKeyword:** `String` // default 'skip', a keyword that can be used to skip non-required questions (optional)
+- **skipMessage:** `String` // a message that can be appended to any non-required questions (optional)
+- **type:** "dynamic" // conversation schema type must be 'dynamic' (required)
+- **steps:** `Array`, define properties.
 ```javascript
 steps: [
     {
@@ -327,6 +327,17 @@ conversation.addChoice(/no/i, function5)
 ## API
 
 - [API documentation](https://github.com/sactive/sbot-conversation/wiki/API)
+
+### initManager()
+```javascript
+initManager(robot, type, callback)
+```
+
+- **robot:** `Hubot.Robot`
+- **type:** 'user' or 'room', default 'user'.It defines if this conversation is with the whole room or with a particular user only.
+If the message comes from a user (or a room) that we're having a conversation with, it will be processed as the next step in an ongoing Dialog.
+- **callback:** The callback should be return a `Boolean`, when the return value is `true` and there is a active conversation of the user (or the room),
+it will be processed as the next step in an ongoing Dialog.
 
 ### initSchema()
 ```javascript
