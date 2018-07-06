@@ -378,7 +378,7 @@ module.exports = function(robot) {
 };
 ```
 
-[More Examples](https://github.com/sactive/sbot-conversation/wiki/Example).
+**[More Conversation manage Examples](https://github.com/sactive/sbot-conversation/wiki/Example).**
 
 ## API
 
@@ -431,7 +431,7 @@ robot.respond(/foo/, function(msg){
 })
 ```
 
-[More API](https://github.com/sactive/sbot-conversation/wiki/API#Dialog)
+**[More Conversation Manager API](https://github.com/sactive/sbot-conversation/wiki/API#Dialog).**
 
 ### Conversation API
 #### addChoice()
