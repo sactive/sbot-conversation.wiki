@@ -435,8 +435,15 @@ robot.respond(/foo/, function(msg){
 
 ### Conversation API
 
-**Conversation is an instance of an EventEmitter, It will emit an `end` event when the flow is done.**
+**Conversation is an instance of an EventEmitter, It will emit an `end` event with `conversation.allAnswers` when the flow is done.**
 **It has two other events `expire` and `close`.**
+
+```javascript
+conversation.on('end', allAnswers => {
+  this.robot.logger.info(`Conversation: ${conversation.id} end`);
+  this.robot.logger.debug(allAnswers);
+});
+```
 
 #### addChoice()
 ```javascript
