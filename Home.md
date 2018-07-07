@@ -434,6 +434,10 @@ robot.respond(/foo/, function(msg){
 **[More Conversation Manager API](https://github.com/sactive/sbot-conversation/wiki/API#Dialog).**
 
 ### Conversation API
+
+**Conversation is an instance of an EventEmitter, It will emit an `end` event when the flow is done.**
+**It has two other events `expire` and `close`.**
+
 #### addChoice()
 ```javascript
 addChoice(regex, handler)
